@@ -70,3 +70,12 @@ Bei der Barrierefreiheit der Session-Karten schlug das Tool für .session-link:f
 
 #### iii Wo künftig kein AI?
 Bei Design-Tokens und allem, was mit der Übereinstimmung zwischen Figma-Export und CSS zu tun hat, werde ich AI weiterhin bewusst nicht einsetzen. Unsere Token-Datei korrigiert systematisch Figma-Export-Artefakte (font-weight ohne Einheit, gerundete line-height, gekürzte Präfixe), die aus einem Tool kommen, dessen Verhalten sich bei jedem Reexport ändern kann. Ein AI-Tool kennt weder unsere Team-Konventionen noch die Historie dieser Fehler und würde beim „Aufräumen" eher neue Inkonsistenzen einführen, die wir erst spät in den Komponenten bemerken würde. Hier lohnt sich die manuelle, konventionsgetreue Pflege, weil ein einzelner falsch referenzierter Token sich durch die ganze Anwendung zieht und sich als Fehler erst spät zeigt. Außerdem ist die Architektur (primitive → semantic → component) bewusst so entschieden, dass braucht es keine Kreativität, sondern Beständigkeit, und da ist AI eher ein Risiko als ein Gewinn.
+
+### Vincent Bernhart-Straberger
+
+#### i Was hat überrascht?
+Mich hat überrascht, wie schnell und oft auch direkt passend das AI-Tool Aufgaben umsetzt. Gerade bei klar beschriebenen Anforderungen kommt man dadurch rasch zu einem brauchbaren Ergebnis. Trotzdem sollte man die Vorschläge nicht ungeprüft übernehmen: Erst beim Durchsehen merkt man, ob die Lösung wirklich zu unserem Projekt und unseren Anforderungen passt.
+#### ii Wo abgelehnt/verändert?
+Ich habe vorgeschlagene Änderungen abgelehnt oder angepasst, wenn sie mir unnötig kompliziert vorkamen oder keinen echten Mehrwert boten. Manche Vorschläge wirkten wie eine Lösung auf der Suche nach einem Problem. In solchen Fällen habe ich abgewogen, ob die Änderung Verständlichkeit und Wartbarkeit tatsächlich verbessert, statt sie nur deshalb zu übernehmen, weil sie vom AI-Tool kam.
+#### iii Wo künftig kein AI?
+Bei UI-Tests möchte ich mich künftig nicht allein auf AI verlassen. Solche Tests können zwar offensichtliche Probleme aufdecken, erfassen aber oft nur oberflächlich, wie sich eine Oberfläche in der tatsächlichen Nutzung anfühlt. Interaktionen, Verständlichkeit und Barrierefreiheit sollten deshalb von Menschen geprüft werden – idealerweise auf unterschiedlichen Geräten und mit realistischen Nutzungsszenarien.

@@ -50,3 +50,15 @@ client-side (CSR), because filter state is per-user interaction state that
 only exists in the browser. The personal program is CSR-only and persists
 in localStorage. Full reasoning per application part:
 `docs/schritt2/01-rendering-strategie-adr.md`.
+
+## AI Reflexion
+### Katharina Ramer
+
+#### i Was hat überrascht?
+Positiv überrascht hat mich, wie präzise das AI-Tool auf unseren bestehenden Konventionen reagiert: Ich hatte im Prompt nur „verwende Design Tokens" angedeutet, und es setzte den Fokus-Ring tatsächlich über --focus-ring um, statt Hex-Werte zu hardcoden, und dachte sogar an die line-height-Vererbung, als es das p-Tag aus dem h3 zog. Negativ überrascht hat mich der umgekehrte Fall beim Session-Link: Der erste Vorschlag machte aus der :focus-visible-Regel nur einen Farbwechsel. Ohne den manuellen Tastatur-Test wäre das unauffällig durchgegangen, weil es optisch noch „irgendwie nach Feedback" aussah. Das hat mir gezeigt, dass die Qualität des AI-Outputs stark davon abhängt, wie detailliert der Prompt die Qualitätskriterien nennt, und dass ein automatisiert anmutender Vorschlag trotzdem geprüft werden will, gerade wenn Barrierefreiheit das Ziel ist.
+
+#### ii Wo abgelehnt/verändert?
+Bei der Barrierefreiheit der Session-Karten schlug das Tool für .session-link:focus-visible nur text-decoration: underline und einen Farbwechsel zu --color-text-secondary vor. Ich habe das bewusst erweitert um outline: 2px solid var(--focus-ring). Auslöser war der Tastatur-Test: Ein bloßer Farbwechsel ist als Fokus-Indikation zu schwach, weil er von Screenreader-unabhängigen Betrachtern shades of grey übersehen werden kann und das Kontrast-Risiko eingehen würde, das wir aus unserer Kontrastprüfung ohnehin kennen (purple-500 lag bei 2.7:1, das war unser dokumentiertes Grenzfall-Theme). Ich wollte die Systematik „eine Fokus-Stil über die ganze App" nicht für ein einzelnes Element aufbrechen. Der Fall war für mich ein gutes Beispiel, dass ich bei Design-Entscheidungen gegen AI-Vorschläge entscheide, wenn sie mir zu „einzelfall-haft" sind, statt die Konvention zu wahren.
+
+#### iii Wo künftig kein AI?
+Bei Design-Tokens und allem, was mit der Übereinstimmung zwischen Figma-Export und CSS zu tun hat, werde ich AI weiterhin bewusst nicht einsetzen. Unsere Token-Datei korrigiert systematisch Figma-Export-Artefakte (font-weight ohne Einheit, gerundete line-height, gekürzte Präfixe), die aus einem Tool kommen, dessen Verhalten sich bei jedem Reexport ändern kann. Ein AI-Tool kennt weder unsere Team-Konventionen noch die Historie dieser Fehler und würde beim „Aufräumen" eher neue Inkonsistenzen einführen, die wir erst spät in den Komponenten bemerken würde. Hier lohnt sich die manuelle, konventionsgetreue Pflege, weil ein einzelner falsch referenzierter Token sich durch die ganze Anwendung zieht und sich als Fehler erst spät zeigt. Außerdem ist die Architektur (primitive → semantic → component) bewusst so entschieden, dass braucht es keine Kreativität, sondern Beständigkeit, und da ist AI eher ein Risiko als ein Gewinn.

@@ -267,3 +267,10 @@
   button, input, select, textarea {
     font: inherit;
   }
+
+    /* Globaler Fokus-Indikator: violetter Marken-Ring statt Browser-Default (blau).
+     :focus-visible = nur für Tastatur-Nutzer sichtbar. */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }

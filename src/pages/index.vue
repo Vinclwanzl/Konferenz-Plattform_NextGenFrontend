@@ -47,13 +47,11 @@ const levelOptions = computed(() => [
 			{{ filteredSessions.length }} session{{ filteredSessions.length === 1 ? '' : 's' }} shown
 		</p>
 
-		<div v-if="filteredSessions.length" class="session-list">
-			<SessionCard
-				v-for="session in filteredSessions"
-				:key="session.id"
-				:session-id="session.id"
-			/>
-		</div>
+		<ul v-if="filteredSessions.length" class="session-list">
+			<li v-for="session in filteredSessions" :key="session.id">
+				<SessionCard :session-id="session.id" />
+			</li>
+		</ul>
 
 		<p v-else-if="hasActiveFilters" class="empty">
     		No sessions match the selected filters.
@@ -82,5 +80,8 @@ const levelOptions = computed(() => [
 .session-list {
   display: grid;
   gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 </style>

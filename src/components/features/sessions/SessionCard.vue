@@ -25,9 +25,8 @@ const roomName = computed(() =>
         <NuxtLink :to="`/sessions/${session.id}`" class="session-link">
           {{ session.title }}
         </NuxtLink>
-
-        <p class="session-tags">{{ trackName }} | {{ session.level }} | {{ session.format }}</p>
       </h3>
+      <p class="session-tags">{{ trackName }} | {{ session.level }} | {{ session.format }}</p>
     </div>
     <ProgramToggleButton :session-id="session.id" />
   </BaseCard>
@@ -64,6 +63,7 @@ h3 {
   margin: var(--space-2) 0 0;
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
+  line-height: var(--line-height-tight);
   letter-spacing: 0.04em;
 }
 
@@ -72,9 +72,11 @@ h3 {
   text-decoration: none;
 }
 
-.session-link:hover,
 .session-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
   text-decoration: underline;
   color: var(--color-text-secondary);
 }
+
 </style>

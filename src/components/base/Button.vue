@@ -22,4 +22,9 @@
 .base-button:active {
   transform: translateY(1px);
 }
+
+.base-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
 </style>

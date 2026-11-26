@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { HTTP_STATUS_NOT_FOUND } from '~/constants/http-status'
+
 const route = useRoute()
 const { getSpeakerById, getSessionsByIds } = useConferenceData()
 
@@ -6,7 +8,7 @@ const speaker = computed(() => getSpeakerById(route.params.id as string))
 
 if(!speaker.value) {
     throw createError({
-        statusCode: 404,
+        statusCode: HTTP_STATUS_NOT_FOUND,
         statusMessage: 'Speaker not found',
         fatal: true
     })

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import ProgramToggleButton from '~/components/features/program/ProgramToggleButton.vue'
+import { HTTP_STATUS_NOT_FOUND } from '~/constants/http-status'
 
 const route = useRoute()
 const { getSessionById, getSpeakerById, tracks, rooms } = useConferenceData()
@@ -11,7 +12,7 @@ const session = computed(() => getSessionById(sessionId.value))
 
 if (!session.value) {
 	throw createError({
-		statusCode: 404,
+		statusCode: HTTP_STATUS_NOT_FOUND,
 		statusMessage: 'Session not found',
 		fatal: true
 	})

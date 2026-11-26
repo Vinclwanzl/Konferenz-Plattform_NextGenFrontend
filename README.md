@@ -21,6 +21,14 @@ Nuxt prints the local URL when the development server starts.
 npm run build
 ```
 
+## Lint
+
+```bash
+npm run lint
+```
+
+Linting is also run by the Husky pre-commit hook.
+
 ## Routes
 
 - `/` - Conference sessions with combined filters (search, track, day, level)

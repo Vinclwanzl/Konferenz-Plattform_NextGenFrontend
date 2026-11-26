@@ -44,7 +44,7 @@ const emit = defineEmits<{ clear: [] }>()
     <BaseButton
       type="button"
       aria-label="Reset all filters"
-      @click="$emit('clear')"
+      @click="emit('clear')"
     >
       Reset
     </BaseButton>

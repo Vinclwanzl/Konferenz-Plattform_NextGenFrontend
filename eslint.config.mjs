@@ -7,7 +7,8 @@ const typescriptRules = {
   'no-unused-vars': 'off',
   '@typescript-eslint/no-unused-vars': 'error',
   'no-magic-numbers': 'off',
-  '@typescript-eslint/no-magic-numbers': 'error'
+  '@typescript-eslint/no-magic-numbers': 'error',
+  '@typescript-eslint/no-explicit-any': 'error',
 }
 
 export default [

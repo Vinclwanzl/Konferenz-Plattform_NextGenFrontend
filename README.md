@@ -75,7 +75,12 @@ Bei Design-Tokens und allem, was mit der Übereinstimmung zwischen Figma-Export 
 
 #### i Was hat überrascht?
 Mich hat überrascht, wie schnell und oft auch direkt passend das AI-Tool Aufgaben umsetzt. Gerade bei klar beschriebenen Anforderungen kommt man dadurch rasch zu einem brauchbaren Ergebnis. Trotzdem sollte man die Vorschläge nicht ungeprüft übernehmen: Erst beim Durchsehen merkt man, ob die Lösung wirklich zu unserem Projekt und unseren Anforderungen passt.
+
 #### ii Wo abgelehnt/verändert?
 Ich habe vorgeschlagene Änderungen abgelehnt oder angepasst, wenn sie mir unnötig kompliziert vorkamen oder keinen echten Mehrwert boten. Manche Vorschläge wirkten wie eine Lösung auf der Suche nach einem Problem. In solchen Fällen habe ich abgewogen, ob die Änderung Verständlichkeit und Wartbarkeit tatsächlich verbessert, statt sie nur deshalb zu übernehmen, weil sie vom AI-Tool kam.
+
 #### iii Wo künftig kein AI?
 Bei UI-Tests möchte ich mich künftig nicht allein auf AI verlassen. Solche Tests können zwar offensichtliche Probleme aufdecken, erfassen aber oft nur oberflächlich, wie sich eine Oberfläche in der tatsächlichen Nutzung anfühlt. Interaktionen, Verständlichkeit und Barrierefreiheit sollten deshalb von Menschen geprüft werden – idealerweise auf unterschiedlichen Geräten und mit realistischen Nutzungsszenarien.
+
+### Gemeinsame Reflexion
+Wir sind uns einig, dass AI bei klar abgegrenzten Aufgaben schnell brauchbare Ergebnisse liefert, aber kein Vorschlag ohne Prüfung (Tastatur-Test, Lint-Gate, Lighthouse) übernommen werden darf. Nicht einig sind wir darin, wo die Grenze liegt: Katharina verzichtet bewusst auf AI bei Design-Tokens und Konventionsarbeit, Vincent sieht die Grenze eher beim UI-Testen und Nutzungsgefühl. Einig sind wir dagegen, dass diese Entscheidung immer bewusst und pro Fall fallen muss.

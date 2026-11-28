@@ -55,6 +55,3 @@
 ## Bewusst nicht mit AI erzeugt
 
 Die Programmierung von useConferenceData.ts  und useSessionFilter.ts habe ich selbst umgesetzt, damit in Typescript bzw. Javascript wieder rein komme. Anschließend habe ich meinen Code vom Copiloten review lassen um mehr davon zu lernen.
-## Ergänzungen
-
-Dieses Log wird im Verlauf der Arbeit an Schritt 4 um weitere tatsächliche AI-Einsätze ergänzt. Es ist noch nicht vollständig: Gefordert sind mindestens drei Einträge.
